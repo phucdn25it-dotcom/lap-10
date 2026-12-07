@@ -1,0 +1,35 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # XAMPP's local Apache uses PHP 8.0. Send this lab to its PHP 8.4 server.
+    RewriteCond %{HTTP_HOST} ^(?:localhost|127\.0\.0\.1)(?::[0-9]+)?$ [NC]
+    RewriteCond %{REQUEST_URI} ^/ex_starts/lap-10(?:/|$) [NC]
+    RewriteRule ^index\.php$ http://127.0.0.1:8000/ [R=307,END]
+    RewriteCond %{HTTP_HOST} ^(?:localhost|127\.0\.0\.1)(?::[0-9]+)?$ [NC]
+    RewriteCond %{REQUEST_URI} ^/ex_starts/lap-10(?:/|$) [NC]
+    RewriteRule ^(?:public(?:/|$))?(.*)$ http://127.0.0.1:8000/$1 [R=307,END]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteRule ^(frontend|backend)/(.+)$ public/$1/$2 [END]
+    RewriteRule ^(uploads/products/[a-f0-9-]+\.(?:jpg|jpeg|png|webp))$ public/$1 [END,NC]
+    RewriteRule ^public(?:/|$) - [L]
+    RewriteRule ^(?:favicon\.ico|robots\.txt|index\.php)$ - [L]
+    RewriteRule ^ index.php [END]
+</IfModule>

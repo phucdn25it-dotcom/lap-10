@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+    Options -MultiViews -Indexes
+    RewriteEngine On
+
+    RewriteCond %{HTTP_HOST} ^(?:localhost|127\.0\.0\.1)(?::[0-9]+)?$ [NC]
+    RewriteCond %{REQUEST_URI} ^/ex_starts/demolara/public(?:/|$) [NC]
+    RewriteRule ^(?:index\.php$)?(.*)$ http://127.0.0.1:8000/$1 [R=307,END]
+
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
